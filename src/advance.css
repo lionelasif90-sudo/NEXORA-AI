@@ -1,0 +1,140 @@
+/* NEXORA AI Advance Mark I — Material You + Transparent + Clear UI, perf-first.
+   Imported LAST. Strategy: translucent tonal surfaces WITHOUT backdrop blur.
+   backdrop-filter blur over scrolling content is the main Mali-G52 lag source. */
+
+:root {
+  --md-primary: #0064e0;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d7e7ff;
+  --md-on-primary-container: #001c3a;
+  --md-surface: #f8f9ff;
+  --md-surface-container: #eef2fb;
+  --md-surface-container-high: #e4eaf6;
+  --md-on-surface: #161c27;
+  --md-on-surface-variant: #434c5e;
+  --md-outline: #737d90;
+  --md-outline-variant: #c2cad9;
+  --md-radius-s: 12px;
+  --md-radius-m: 20px;
+  --md-radius-l: 28px;
+  --primary: var(--md-primary);
+  --border: rgba(115, 125, 144, 0.28);
+  --border-strong: rgba(115, 125, 144, 0.45);
+  --text-main: var(--md-on-surface);
+  --text-sub: var(--md-on-surface-variant);
+}
+
+:root[data-theme="dark"] {
+  --md-primary: #a8c8ff;
+  --md-on-primary: #00315f;
+  --md-primary-container: #00468c;
+  --md-on-primary-container: #d7e7ff;
+  --md-surface: #10141d;
+  --md-surface-container: #1a202e;
+  --md-surface-container-high: #252d3f;
+  --md-on-surface: #e1e7f2;
+  --md-on-surface-variant: #c2cad9;
+  --md-outline: #8d97ab;
+  --md-outline-variant: #434c5e;
+  --primary: #5b9bff;
+  --border: rgba(141, 151, 171, 0.30);
+  --border-strong: rgba(141, 151, 171, 0.48);
+  --text-main: var(--md-on-surface);
+  --text-sub: var(--md-on-surface-variant);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+body {
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgba(0, 100, 224, 0.14), transparent 55%),
+    radial-gradient(120% 70% at 100% 100%, rgba(124, 77, 255, 0.10), transparent 55%),
+    var(--md-surface);
+  font-family: Roboto, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgba(0, 100, 224, 0.20), transparent 55%),
+    radial-gradient(120% 70% at 100% 100%, rgba(124, 77, 255, 0.14), transparent 55%),
+    var(--md-surface);
+}
+
+button, a, [role="button"], input, select, textarea, label {
+  touch-action: manipulation;
+}
+
+@media (pointer: coarse), (max-width: 900px) {
+  /* Kill every backdrop blur: transparent look stays via rgba surfaces below. */
+  *, *::before, *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Translucent tonal surfaces (no blur = cheap on Mali-G52) */
+  .mobile-shell, .wx-mobile { background: transparent !important; }
+  .modal-card, .inline-modal .modal-card {
+    background: color-mix(in srgb, var(--md-surface-container) 88%, transparent) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--md-radius-l) !important;
+    box-shadow: 0 8px 24px rgba(10, 20, 40, 0.16) !important;
+  }
+  .account-row, .wx-contact-row, .wx-chat-row, .me-cell, .setting-row {
+    background: color-mix(in srgb, var(--md-surface-container) 72%, transparent);
+    border-radius: var(--md-radius-m);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 72px;
+  }
+  .account-row.active, .wx-contact-row.active, .wx-chat-row.active {
+    background: color-mix(in srgb, var(--md-primary-container) 82%, transparent) !important;
+  }
+  .mobile-tabs {
+    background: color-mix(in srgb, var(--md-surface-container) 90%, transparent) !important;
+    border-top: 1px solid var(--border) !important;
+    box-shadow: none !important;
+  }
+  .mobile-tab { min-height: 56px; border-radius: 999px; }
+  .mobile-tab.active {
+    background: var(--md-primary-container) !important;
+    color: var(--md-on-primary-container) !important;
+  }
+
+  /* Clear UI: readable type, big touch targets */
+  body { font-size: 15px; line-height: 1.45; }
+  .btn, .mini-btn, .mini-test-btn, .mini-link-btn { min-height: 44px; border-radius: 999px; }
+  .btn.primary { background: var(--md-primary) !important; color: var(--md-on-primary) !important; }
+  .modal-input, .modal-textarea, select.modal-input {
+    min-height: 48px;
+    border-radius: var(--md-radius-s) !important;
+    background: color-mix(in srgb, var(--md-surface-container-high) 80%, transparent) !important;
+    border: 1px solid var(--border) !important;
+    font-size: 16px; /* stops Android WebView auto-zoom on focus */
+  }
+  .modal-title { font-size: 20px; font-weight: 600; letter-spacing: 0; }
+  .me-cell { min-height: 56px; }
+  .me-cell-label, .setting-label { font-size: 15px; }
+  .modal-hint, .modal-desc { font-size: 13px; line-height: 1.5; }
+
+  /* Cheap motion only: transform/opacity, short */
+  .btn, .mini-btn, .mobile-tab, .account-row, .me-cell {
+    transition: background-color 120ms ease, transform 120ms ease, opacity 120ms ease !important;
+  }
+  .btn:active, .mini-btn:active, .mobile-tab:active { transform: scale(0.98); }
+
+  /* Scroll perf */
+  .mobile-shell, .wx-mobile, .modal-card { overscroll-behavior: contain; }
+  img { content-visibility: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

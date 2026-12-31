@@ -1,0 +1,67 @@
+NEXORA AI — Termux দিয়ে GitHub-এ Source Push ও APK Build
+Developer: LIONEL ASIF
+Package: com.nexora.fallenix
+
+গুরুত্বপূর্ণ:
+- GitHub-এ APK build হবে; Termux-এ Android SDK/NDK বসিয়ে build করতে হবে না।
+- এই workflow Debug APK তৈরি করবে। এতে কোনো signing password বা keystore secret লাগবে না।
+- Debug APK পরীক্ষামূলক ইনস্টল/শেয়ার করার জন্য। পরবর্তীতে স্থায়ী Release signing key আলাদা করে সেট করতে হবে; সেটি ছাড়া ভবিষ্যৎ release দিয়ে আগের ইনস্টল আপডেট করা নিশ্চিত নয়।
+- GitHub Personal Access Token কাউকে দেবেন না, chat-এ পাঠাবেন না, command-এর URL-এর মধ্যে বসাবেন না।
+
+ধাপ ১ — GitHub-এ খালি repository তৈরি
+1. https://github.com/new খুলুন।
+2. Repository name: NEXORA-AI
+3. Public বা Private যেটি চান নির্বাচন করুন।
+4. README, .gitignore বা License আগে থেকে add করবেন না; repository খালি রাখুন।
+5. Create repository চাপুন।
+
+ধাপ ২ — Termux প্রস্তুত
+Termux-এ চালান:
+
+pkg update -y && pkg upgrade -y
+pkg install git unzip -y
+termux-setup-storage
+
+ফোনের Download ফোল্ডারে NEXORA_AI_source_customized.zip রাখুন। তারপর:
+
+mkdir -p ~/NEXORA-AI
+cd ~/NEXORA-AI
+unzip -q ~/storage/downloads/NEXORA_AI_source_customized.zip
+
+যদি ZIP অন্য ফোল্ডারে থাকে, unzip কমান্ডে ZIP-এর সঠিক path দিন।
+
+ধাপ ৩ — Git পরিচয় সেট করুন (নিজের তথ্য দিন)
+
+git config --global user.name "আপনার GitHub নাম"
+git config --global user.email "আপনার GitHub account email"
+
+ধাপ ৪ — Git repository তৈরি ও push
+
+ git init
+ git branch -M main
+ git add -A
+ git status
+ git commit -m "Prepare NEXORA AI Android project"
+ git remote add origin https://github.com/YOUR-USERNAME/NEXORA-AI.git
+ git push -u origin main
+
+উপরের YOUR-USERNAME-এর জায়গায় নিজের GitHub username বসাবেন।
+প্রথমবার push করার সময় GitHub username চাইলে username দিন। Password চাইলে GitHub account password নয়—নিজের তৈরি Personal Access Token দিন। Token terminal-এ টাইপ/পেস্ট করলে সাধারণত দেখা যায় না। Token কোনো ফাইলে বা remote URL-এ সংরক্ষণ করবেন না।
+
+যদি 'remote origin already exists' আসে:
+git remote set-url origin https://github.com/YOUR-USERNAME/NEXORA-AI.git
+তারপর আবার git push -u origin main চালান।
+
+ধাপ ৫ — GitHub থেকে APK build
+1. GitHub repository খুলুন।
+2. Actions tab চাপুন।
+3. বাম পাশে “NEXORA AI — Android APK Build” নির্বাচন করুন।
+4. “Run workflow” → branch main → “Run workflow” চাপুন।
+5. Build শেষ হওয়া পর্যন্ত অপেক্ষা করুন। প্রথম build-এ বেশি সময় লাগতে পারে।
+6. সবুজ Success হলে workflow run-এর নিচে Artifacts থেকে “NEXORA_AI-Android-APK” ডাউনলোড করুন।
+7. ZIP extract করে APK ইনস্টল করুন। ফোনে install prompt এলে Android-এর স্বাভাবিক confirmation অনুসরণ করুন।
+
+সমস্যা হলে:
+- লাল Failed হলে Actions-এর failed step-এর error log কপি করে সাহায্যের জন্য পাঠান; কোনো token, password বা secret পাঠাবেন না।
+- APK তৈরি না হওয়া পর্যন্ত build সফল হয়েছে বলা যাবে না।
+- এই workflow GitHub Actions-এ build করে; Termux শুধু source push করার জন্য।

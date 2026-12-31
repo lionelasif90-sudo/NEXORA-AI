@@ -1,0 +1,10 @@
+NEXORA AI
+Developer: LIONEL ASIF
+Package name: com.nexora.fallenix
+Contact: https://t.me/FallenixOfficial
+
+Source branding and Android launcher resources are customized for NEXORA AI.
+The Android GitHub Actions workflow builds debug APKs for ARM64 and ARMv7 and verifies the APK signature and package identifier before upload.
+No signing secrets are required for this debug build.
+
+Build status: source/workflow prepared. A real APK has NOT yet been built or verified. The first GitHub Actions run must complete successfully before an APK can be claimed as ready.
